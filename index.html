@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PizzaGo — неоновая пиццерия</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<header class="header">
+  <div class="logo" onclick="showPage('home')">
+    <img src="img/logo.png" alt="PizzaGo" class="logo-img" onerror="this.style.display='none'">
+    <span class="logo-text">Pizza<em>Go</em></span>
+  </div>
+  <nav class="nav">
+    <button onclick="showPage('home')" class="nav-btn active">Главная</button>
+    <button onclick="showPage('menu')" class="nav-btn">Меню</button>
+    <button onclick="showPage('builder')" class="nav-btn">Собрать свою</button>
+    <button onclick="showPage('promo')" class="nav-btn">Акции</button>
+    <button onclick="showPage('about')" class="nav-btn">О нас</button>
+    <button onclick="showPage('contacts')" class="nav-btn">Контакты</button>
+  </nav>
+  <div class="header-right">
+    <button class="cart-btn" onclick="toggleCart()">🛒 <span id="cartCount">0</span></button>
+    <button class="user-btn" onclick="showPage('account')">👤</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ГЛАВНАЯ -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-art">
+        <img src="img/166.jpg" alt="Пицца" class="hero-img">
+      </div>
+      <div class="hero-text">
+        <h1>Пицца, которая <span class="neon">светится</span> вкусом</h1>
+        <p>Горячая, хрустящая, с доставкой за 30 минут. Собери свою — или выбери из легендарных.</p>
+        <div class="hero-actions">
+          <button class="cta" onclick="showPage('menu')">Смотреть меню →</button>
+          <button class="cta ghost" onclick="showPage('builder')">Собрать свою</button>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">Популярное</h2>
+    <div class="cards" id="popularCards"></div>
+
+    <h2 class="section-title">Почему мы</h2>
+    <div class="features">
+      <div class="feature"><span>⚡</span><h3>30 минут</h3><p>Или пицца в подарок</p></div>
+      <div class="feature"><span>🔥</span><h3>Печь 400°</h3><p>Хрустящая корочка</p></div>
+      <div class="feature"><span>🧀</span><h3>Своя сборка</h3><p>Любые ингредиенты</p></div>
+      <div class="feature"><span>🚚</span><h3>Бесплатно</h3><p>От 700 ₽ по городу</p></div>
+      <div class="feature"><span>💳</span><h3>Онлайн-оплата</h3><p>Картой или наличными</p></div>
+      <div class="feature"><span>🎁</span><h3>Бонусы</h3><p>5% с каждого заказа</p></div>
+    </div>
+
+    <h2 class="section-title">Отзывы</h2>
+    <div class="reviews">
+      <div class="review">
+        <div class="review-avatar">А</div>
+        <h4>Анна</h4>
+        <div class="stars">★★★★★</div>
+        <p>Лучшая Маргарита в городе. Тесто тонкое, а корочка хрустит!</p>
+      </div>
+      <div class="review">
+        <div class="review-avatar">Д</div>
+        <h4>Дмитрий</h4>
+        <div class="stars">★★★★★</div>
+        <p>Заказал сборную — огонь. Доставили за 25 минут, ещё и горячую.</p>
+      </div>
+      <div class="review">
+        <div class="review-avatar">М</div>
+        <h4>Мария</h4>
+        <div class="stars">★★★★☆</div>
+        <p>Очень удобный сайт, всё понятно с первого раза. Беру ещё.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- МЕНЮ -->
+  <section class="page" id="page-menu">
+    <h2 class="section-title">Меню</h2>
+    <div class="filters">
+      <input id="searchInput" type="text" placeholder="Поиск по названию..." oninput="applyFilters()">
+      <select id="categoryFilter" onchange="applyFilters()">
+        <option value="all">Все категории</option>
+        <option value="classic">Классические</option>
+        <option value="spicy">Острые</option>
+        <option value="veg">Вегетарианские</option>
+        <option value="meat">Мясные</option>
+      </select>
+      <select id="sortFilter" onchange="applyFilters()">
+        <option value="default">По умолчанию</option>
+        <option value="priceAsc">Цена ↑</option>
+        <option value="priceDesc">Цена ↓</option>
+        <option value="rating">По рейтингу</option>
+      </select>
+    </div>
+    <div class="cards" id="menuCards"></div>
+  </section>
+
+  <!-- КОНСТРУКТОР -->
+  <section class="page" id="page-builder">
+    <h2 class="section-title">Собери свою пиццу</h2>
+    <div class="builder">
+      <div class="builder-preview">
+        <img src="img/1222.jpg" alt="Основа" class="builder-img">
+        <div class="builder-ingredients" id="builderIngredients"></div>
+        <div class="builder-price">Итого: <span id="builderTotal">300</span> ₽</div>
+      </div>
+      <div class="builder-controls">
+        <h3>Размер</h3>
+        <div class="chips" id="sizeChips"></div>
+        <h3>Ингредиенты</h3>
+        <div class="chips" id="ingredientChips"></div>
+        <button class="cta" onclick="addCustomToCart()">Добавить в корзину</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- АКЦИИ -->
+  <section class="page" id="page-promo">
+    <h2 class="section-title">Акции</h2>
+    <div class="promo-grid">
+      <div class="promo-card">
+        <img src="img/133.jpg" alt="Акция" class="promo-img">
+        <h3>2 по цене 1</h3>
+        <p>Каждый вторник на все классические пиццы.</p>
+      </div>
+      <div class="promo-card">
+        <img src="img/31.jpg" alt="Акция" class="promo-img">
+        <h3>Бесплатная доставка</h3>
+        <p>При заказе от 700 ₽ по городу.</p>
+      </div>
+      <div class="promo-card">
+        <img src="img/312.jpg" alt="Акция" class="promo-img">
+        <h3>Бонусы 5%</h3>
+        <p>Копите баллы с каждого заказа и тратьте на пиццу.</p>
+      </div>
+      <div class="promo-card">
+        <img src="img/44.jpg" alt="Акция" class="promo-img">
+        <h3>Острый четверг</h3>
+        <p>Скидка 15% на все острые пиццы.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- О НАС -->
+  <section class="page" id="page-about">
+    <h2 class="section-title">О нас</h2>
+    <div class="about-box">
+      <p>PizzaGo — маленькая пиццерия с большой печью. Мы печём на камне, используем только свежие ингредиенты и не боимся экспериментов.</p>
+      <p>Наша миссия — сделать так, чтобы каждая пицца была событием, а не просто едой.</p>
+    </div>
+    <div class="team">
+      <div class="team-card"><img src="img/61.jpg" alt="Шеф" class="team-img"><h4>Иван</h4><p>Шеф-пиццайоло</p></div>
+      <div class="team-card"><img src="img/71.jpg" alt="Су-шеф" class="team-img"><h4>Ольга</h4><p>Су-шеф</p></div>
+      <div class="team-card"><img src="img/81.jpg" alt="Управляющий" class="team-img"><h4>Артём</h4><p>Управляющий</p></div>
+      <div class="team-card"><img src="img/91.jpg" alt="Курьер" class="team-img"><h4>Кирилл</h4><p>Курьер</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>12</b><span>лет на кухне</span></div>
+      <div class="stat"><b>48</b><span>видов пиццы</span></div>
+      <div class="stat"><b>10 000+</b><span>довольных гостей</span></div>
+      <div class="stat"><b>30 мин</b><span>средняя доставка</span></div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="page" id="page-contacts">
+    <h2 class="section-title">Контакты</h2>
+    <div class="contacts-wrap">
+      <div class="contacts-box">
+        <p>📍 Астрахань, ул. Пиццейная, 67</p>
+        <p>📞 +7 (900) 000-00-00</p>
+        <p>✉️ hello@pizzago.ru</p>
+        <p>🕒 Ежедневно 10:00–23:00</p>
+      </div>
+      <div class="map-box">
+        <img src="img/101.jpg" alt="Карта" class="map-img">
+        <div class="map-pin">📍</div>
+        <span>Мы здесь</span>
+      </div>
+    </div>
+    <h3 class="sub-title">Напишите нам</h3>
+    <form class="contact-form" onsubmit="sendContact(event)">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="email" placeholder="Email" required>
+      <textarea placeholder="Сообщение" rows="4" required></textarea>
+      <button class="cta" type="submit">Отправить</button>
+    </form>
+  </section>
+
+  <!-- ЛИЧНЫЙ КАБИНЕТ -->
+  <section class="page" id="page-account">
+    <h2 class="section-title">Личный кабинет</h2>
+    <div class="account-grid">
+      <div class="account-card">
+        <img src="img/11.jpg" alt="Аватар" class="account-avatar-img">
+        <h3>Гость</h3>
+        <p>Бонусов: <b>0</b></p>
+        <p>Заказов: <b id="ordersCount">0</b></p>
+      </div>
+      <div class="account-card wide">
+        <h3>История заказов</h3>
+        <ul id="orderHistory"><li>Пока пусто</li></ul>
+      </div>
+      <div class="account-card">
+        <h3>Избранное</h3>
+        <ul id="favorites"><li>Пока пусто</li></ul>
+      </div>
+      <div class="account-card">
+        <h3>Настройки</h3>
+        <p>Имя: <input type="text" placeholder="Введите имя"></p>
+        <p>Телефон: <input type="text" placeholder="+7 ..."></p>
+        <button class="cta" onclick="alert('Сохранено!')">Сохранить</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- КОРЗИНА -->
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h3>Корзина</h3>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-total">Итого: <span id="cartTotal">0</span> ₽</div>
+  <button class="cta" onclick="checkout()">Оформить заказ</button>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
